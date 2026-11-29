@@ -9,12 +9,12 @@
 
 Connect **Claude, Claude Code, GitHub Copilot / VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT, or Cursor** to [Beamfar](https://beamfar.com/mcp-server)'s hosted, strictly read-only MCP server (`https://api.beamfar.com/mcp`) to verify deploys, triage confirmed two-region outages, catch accidental `noindex` / `robots.txt` regressions, track expiring SSL certificates and domains, and generate 30-second client risk briefs — straight from your editor or terminal.
 
-- **Two-region EU confirmation (Germany + Finland):** Outages open only when both regions agree; a single-region blip is recorded as a regional anomaly with no outage spam.
-- **Strictly read-only by design:** All 16 MCP tools only read stored monitoring evidence — no assistant can delete monitors, pause alerts, or alter billing.
+- **Multi-region EU confirmation:** Outages open only when at least two active monitoring regions confirm failure; a single-region blip is recorded as a regional anomaly with no outage spam. Tools return exact active region IDs and timestamps dynamically.
+- **Strictly read-only by design:** All 17 MCP tools only read stored monitoring evidence — no assistant can delete monitors, pause alerts, or alter billing.
 - **Zero-secret OAuth 2.1 (PKCE S256):** Connect in two clicks without copying static API keys (scoped read-only `BEAMFAR_API_KEY` also supported).
 - **Listed on Glama & Official MCP Registry:** [Glama MCP Directory](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring) · Official MCP Registry `com.beamfar/website-monitoring`.
 - **Free plan included (€0 forever, no card):** 1 site checked every 5 minutes from both EU regions, 3,000 API/MCP requests per month, 10 requests per minute, email + push alerts, and 1 public status page.
-- **Test any public site with zero login:** Run a free live check right now at [beamfar.com/scan](https://beamfar.com/scan?utm_source=github&utm_medium=readme&utm_campaign=integrations_repo).
+- **Test any public site with zero login:** Run a free one-off single-server live check right now at [beamfar.com/scan](https://beamfar.com/scan) (continuous multi-region monitoring is included on Free and paid plans).
 
 ---
 
@@ -25,7 +25,7 @@ Ask your AI assistant any of these straight after connecting:
 | Workflow | Prompt to try |
 | --- | --- |
 | **30-second morning agency brief** | *"Run my morning brief: which monitored sites are down, have expiring SSL certs or domains, SEO blocks, or open incidents?"* |
-| **Post-deploy verification** | *"Run a post-deploy check on `example.com`: verify two-region health, recent DNS/TLS/SEO/deploy changes, and external security."* |
+| **Post-deploy verification** | *"Run `verify_deploy` on `example.com`: check post-deploy regional timestamps, SEO/redirect/TLS diffs, CDN freshness boundaries, and multi-step flow coverage."* |
 | **Incident root-cause triage** | *"Triage our latest open incident — show confirming two-region evidence, likely cause with confidence, and what changed right beforehand."* |
 | **Accidental SEO regression check** | *"Did any deploy or CMS update in the last 7 days flip `noindex`, block `robots.txt`, or shift canonicals on my monitored sites?"* |
 | **Monthly client summary** | *"Summarise the latest monthly report for my client sites: measured uptime, confirmed incidents, and expiring certificates."* |
@@ -106,7 +106,7 @@ Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml` and
 
 ---
 
-## The 16 Read-Only MCP Tools
+## The 17 Read-Only MCP Tools
 
 | Tool | What it reads |
 | --- | --- |
@@ -116,6 +116,7 @@ Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml` and
 | `incident_evidence` | Stored confirming and resolving probe observations (region, HTTP/TLS/DNS facts, error class, timings). |
 | `explain_incident` | Ranked likely cause category, confidence, supporting evidence, ruled-out causes, and what could not be checked. |
 | `what_changed` | Pre-incident and weekly site timeline: DNS, TLS certificate, redirect, SEO signals, domain expiry, and deploy markers. |
+| `verify_deploy` | Post-deploy verification comparing dynamic regional check timestamps against a deploy marker (`deploy_id`) or UTC `since`, plus post-deploy external changes, CDN freshness boundaries, and multi-step journey coverage. |
 | `first_day_findings` | Portfolio-wide ranked findings (expiring certificates/domains, redirects, SEO blocks, DNS issues, sites down). |
 | `monthly_report_summary` | Stored monthly client report summary (uptime, coverage, confirmed incidents, changes, expiring certificates). |
 | `security_overview` | Portfolio security and SEO integrity scan status, coverage, warnings, notices, and known software flaws (`vulnerable`). |
