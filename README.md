@@ -1,18 +1,19 @@
 # Beamfar — AI Assistant Add-ons & Read-Only MCP Server
 
 [![Beamfar MCP connector](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring/badges/score.svg)](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring)
+[![Claude Directory](https://img.shields.io/badge/Claude_Directory-Live-d97757)](https://claude.ai/directory/beamfar)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.beamfar%2Fwebsite--monitoring-0ea5e9)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.beamfar/website-monitoring)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth_2.1_%2B_PKCE-6366f1)](https://beamfar.com/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
 
 **Stop finding out from clients (or 3 AM single-region false alarms).**
 
-Connect **Claude, Claude Code, GitHub Copilot / VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT, or Cursor** to [Beamfar](https://beamfar.com/mcp-server)'s hosted, strictly read-only MCP server (`https://api.beamfar.com/mcp`) to verify deploys, triage confirmed two-region outages, catch accidental `noindex` / `robots.txt` regressions, track expiring SSL certificates and domains, and generate 30-second client risk briefs — straight from your editor or terminal.
+Connect **Claude, Claude Code, GitHub Copilot / VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT, or Cursor** to [Beamfar](https://beamfar.com/mcp-server)'s hosted, strictly read-only MCP server (`https://api.beamfar.com/mcp`) to verify deploys, triage confirmed two-region outages, catch accidental `noindex` / `robots.txt` regressions, track expiring SSL certificates and domains, and generate 30-second client risk briefs — straight from your editor or terminal. Full AI coding-agent setup snippets (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`): [beamfar.com/ai-coding-agents](https://beamfar.com/ai-coding-agents).
 
 - **Multi-region EU confirmation:** Outages open only when at least two active monitoring regions confirm failure; a single-region blip is recorded as a regional anomaly with no outage spam. Tools return exact active region IDs and timestamps dynamically.
 - **Strictly read-only by design:** All 17 MCP tools only read stored monitoring evidence — no assistant can delete monitors, pause alerts, or alter billing.
 - **Zero-secret OAuth 2.1 (PKCE S256):** Connect in two clicks without copying static API keys (scoped read-only `BEAMFAR_API_KEY` also supported).
-- **Listed on Glama & Official MCP Registry:** [Glama MCP Directory](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring) · Official MCP Registry `com.beamfar/website-monitoring`.
+- **Listed in Official Directories:** [Anthropic Claude Directory](https://claude.ai/directory/beamfar) · [Glama MCP Directory](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring) · Official MCP Registry `com.beamfar/website-monitoring`.
 - **Free plan included (€0 forever, no card):** 1 site checked every 5 minutes from both EU regions, 3,000 API/MCP requests per month, 10 requests per minute, email + push alerts, and 1 public status page.
 - **Test any public site with zero login:** Run a free one-off single-server live check right now at [beamfar.com/scan](https://beamfar.com/scan) (continuous multi-region monitoring is included on Free and paid plans).
 
