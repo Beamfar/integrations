@@ -19,7 +19,7 @@ Every Beamfar MCP tool is **read-only**. Nothing you call here creates, modifies
 
 ### 2. Inspect confirmed incidents and multi-region evidence
 
-1. Call `list_incidents` filtered by `site_id` (and `state="open"` for active issues, or `"resolved"` for post-mortems). Remember: Beamfar opens an incident only when **more than one probe region confirms a failure**; a single-region anomaly appears on the site as a regional issue rather than a full outage.
+1. Call `list_incidents` filtered by `site_id` (and `state="open"` for active issues, or `"resolved"` for post-mortems). Remember: Beamfar opens an incident when more than one probe region confirms a failure, or from one region on sustained failures and a re-check when every other region cannot check; one region failing while another region answers appears as a regional issue rather than an outage.
 2. For each relevant `incident_id`, call `incident_evidence` to read the stored confirming and resolving observations: probe region, check kind, outcome, error class, HTTP status/timings, TLS leaf facts, and DNS answers.
 3. Note how an incident ended: if monitoring was paused while an incident was open, report that monitoring was paused rather than claiming a measured recovery.
 
@@ -31,7 +31,7 @@ Every Beamfar MCP tool is **read-only**. Nothing you call here creates, modifies
 ### 4. Correlate pre-incident changes and verify deploys
 
 1. Call `what_changed` with `site_id` (default 168 hours / 7 days, up to 720 hours) to inspect tracked changes before the first failed check: DNS record updates, TLS certificate renewals/issuers, redirect target shifts, SEO signal changes (`noindex`, `robots.txt`, canonical, title), domain expiry updates, and reported deploy/plugin change markers.
-2. Right after a deploy, plugin update, or config change, call `verify_deploy` (`site_id`, plus optional `deploy_id` or UTC `since`) to compare post-deploy regional timestamps against the deploy marker, check for post-deploy external regressions, and report CDN cache-freshness and multi-step journey boundaries honestly. Never treat pre-deploy green checks as post-deploy confirmation.
+2. Right after a deploy, plugin update, or config change, call `verify_deploy` (`site_id`, plus optional `deploy_id` or UTC `since`) to compare post-deploy regional timestamps against the deploy marker, check for post-deploy external regressions, and report CDN cache-freshness and multi-step check boundaries honestly. Never treat pre-deploy green checks as post-deploy confirmation.
 3. Call `dns_changes` with `site_id` when DNS resolution, mail (MX/SPF/DMARC), CAA, or nameserver changes are suspected, noting whether a team member has accepted the change.
 4. Remember that timing alone (such as a deploy minutes before an outage) is circumstantial evidence — highlight the correlation clearly without stating it as proven causation.
 

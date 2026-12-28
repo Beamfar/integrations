@@ -21,7 +21,7 @@ For each target `site_id` (or every flagged site):
 1. Call `what_changed` with `site_id` (`hours=168` for the past week, or up to `720` hours) to surface exact `noindex`, `robots.txt`, canonical, title, redirect target, TLS, DNS, and deploy/plugin change markers.
 2. Call `site_security` with `site_id` to read external scan findings, coverage completeness, and evidence (for example cloaking, injected links/spam, exposed paths, or unexpected script hosts).
 3. Call `site_status` (`site_id`, `hours=24`) if the site also shows HTTP errors or latency spikes alongside SEO changes, and `dns_changes` if canonical/domain routing shifted.
-4. If an incident occurred around the SEO change, call `list_incidents`, `incident_evidence`, and `explain_incident` to inspect two-region evidence and the ranked *likely* cause.
+4. If an incident occurred around the SEO change, call `list_incidents`, `incident_evidence`, and `explain_incident` to inspect multi-region evidence and the ranked *likely* cause.
 
 ### 3. Present concrete, verifiable findings
 - List every detected SEO regression with the site, signal (`noindex`, `robots.txt`, canonical, redirect), timestamp from `what_changed`, and any correlated deploy/plugin marker (clearly framed as timing correlation, not proven causation).

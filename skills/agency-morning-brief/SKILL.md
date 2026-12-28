@@ -19,7 +19,7 @@ Every Beamfar MCP tool is **read-only**. Nothing here modifies client sites, mon
 ### 2. Deep-dive only on sites needing attention
 For any site with an open incident, `down`/`degraded`/`regional_issue` state, or urgent finding:
 1. Call `site_status` (`site_id`, `hours=24`) for per-monitor regional results and measurement coverage.
-2. For each open incident, call `incident_evidence` and `explain_incident` to inspect two-region observations, the ranked *likely* cause with confidence, `ruled_out` causes, and `could_not_check` items.
+2. For each open incident, call `incident_evidence` and `explain_incident` to inspect multi-region observations, the ranked *likely* cause with confidence, `ruled_out` causes, and `could_not_check` items.
 3. Call `what_changed` (`site_id`, `hours=168`) and `dns_changes` (`site_id`) to see whether a DNS edit, certificate renewal, plugin update, or deploy preceded the issue.
 
 ### 3. Check external security and monthly reports
