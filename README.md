@@ -8,13 +8,13 @@
 
 **Stop finding out from clients (or 3 AM single-region false alarms).**
 
-Connect **Claude, Claude Code, GitHub Copilot / VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT, or Cursor** to [Beamfar](https://beamfar.com/mcp-server)'s hosted, strictly read-only MCP server (`https://api.beamfar.com/mcp`) to verify deploys, triage confirmed two-region outages, catch accidental `noindex` / `robots.txt` regressions, track expiring SSL certificates and domains, and generate 30-second client risk briefs — straight from your editor or terminal. Full AI coding-agent setup snippets (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`): [beamfar.com/ai-coding-agents](https://beamfar.com/ai-coding-agents).
+Connect **Claude, Claude Code, GitHub Copilot / VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT, or Cursor** to [Beamfar](https://beamfar.com)'s hosted, strictly read-only [MCP server](https://beamfar.com/mcp-server) (`https://api.beamfar.com/mcp`) to verify deploys, triage confirmed two-region outages, catch accidental `noindex` / `robots.txt` regressions, track expiring SSL certificates and domains, and generate 30-second client risk briefs — straight from your editor or terminal. Full AI coding-agent setup snippets (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`): [beamfar.com/ai-coding-agents](https://beamfar.com/ai-coding-agents).
 
 - **Multi-region EU confirmation:** Outages open only when at least two active monitoring regions confirm failure; a single-region blip is recorded as a regional anomaly with no outage spam. Tools return exact active region IDs and timestamps dynamically.
 - **Strictly read-only by design:** All 17 MCP tools only read stored monitoring evidence — no assistant can delete monitors, pause alerts, or alter billing.
 - **Zero-secret OAuth 2.1 (PKCE S256):** Connect in two clicks without copying static API keys (scoped read-only `BEAMFAR_API_KEY` also supported).
 - **Listed in Official Directories:** [Anthropic Claude Directory](https://claude.ai/directory/beamfar) · [Glama MCP Directory](https://glama.ai/mcp/connectors/com.beamfar/website-monitoring) · Official MCP Registry `com.beamfar/website-monitoring`.
-- **Free plan included (€0 forever, no card):** 1 site checked every 5 minutes from both EU regions, 3,000 API/MCP requests per month, 10 requests per minute, email + push alerts, and 1 public status page.
+- **Free plan (€0, no card):** 1 site checked every 5 minutes from both EU regions, 3,000 API/MCP requests per month, 10 requests per minute, email + push alerts, and 1 public status page.
 - **Test any public site with zero login:** Run a free one-off single-server live check right now at [beamfar.com/scan](https://beamfar.com/scan) (continuous multi-region monitoring is included on Free and paid plans).
 
 ---
@@ -134,7 +134,7 @@ Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml` and
 ## Companion Open-Source Tools
 
 - **GitHub Action (Deploy Markers):** [`Beamfar/github-action`](https://github.com/Beamfar/github-action) ([GitHub Marketplace](https://github.com/marketplace/actions/beamfar-deploy-marker)) — pin release markers onto your Beamfar incident timeline.
-- **Official WordPress.org Plugin:** [`beamfar-monitoring`](https://wordpress.org/plugins/beamfar-monitoring/) — wp-admin dashboard status widget, WP-Cron heartbeat, and plugin/theme/core update markers.
+- **Official WordPress.org Plugin:** [`beamfar-monitoring`](https://wordpress.org/plugins/beamfar-monitoring/) — status, incidents, certificate and domain dates in wp-admin, and an optional WP-Cron heartbeat.
 - **Interactive MCP Hub:** [beamfar.com/mcp-server](https://beamfar.com/mcp-server)
 
 ## Safety & Privacy
