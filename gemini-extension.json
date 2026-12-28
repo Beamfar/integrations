@@ -1,6 +1,6 @@
 {
   "name": "beamfar",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "See which of your websites are down and what changed just before: DNS, SSL certificates, redirects, deploys and SEO signals, checked from outside. Read only.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
