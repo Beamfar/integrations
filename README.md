@@ -7,7 +7,7 @@
 
 **Ask your assistant if a website is down, and what changed just before.**
 
-[Beamfar](https://beamfar.com) watches websites from outside, from more than one region in the EU. This repository connects Claude, Claude Code, GitHub Copilot and VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT and Cursor to its hosted, read-only [MCP server](https://beamfar.com/mcp-server): `https://api.beamfar.com/mcp`.
+[Beamfar](https://beamfar.com) watches websites from outside, from more than one region in the EU. This repository connects Claude, Claude Code, GitHub Copilot and VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, Hermes Agent, ChatGPT and Cursor to its hosted, read-only [MCP server](https://beamfar.com/mcp-server): `https://api.beamfar.com/mcp`.
 
 - **It answers without an account.** The second server, `https://api.beamfar.com/mcp/check`, looks at any public website once and nobody signs in: *"Is example.com down, or is it only me?"*
 - **Sign in for your own websites; there is no key to copy.** Your browser opens, you sign in to Beamfar and allow read-only access (OAuth 2.1 with PKCE). Take it back at any time under **Settings → Connected assistants**.
@@ -90,6 +90,15 @@ codex mcp login beamfar
 
 Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml`.
 
+### Hermes Agent
+
+```bash
+hermes plugins install Beamfar/integrations
+hermes plugins enable beamfar
+```
+
+Brings both servers and the six skills, and checking any public website works at once. For your own websites sign in once: `hermes mcp login beamfar`.
+
 ### ChatGPT, Cursor, Google Antigravity and others
 
 - **ChatGPT:** Settings → Connectors → create a custom connector with the address `https://api.beamfar.com/mcp`, then sign in. For checks without an account use `https://api.beamfar.com/mcp/check` and no authentication.
@@ -161,17 +170,22 @@ After the sign-in, `https://api.beamfar.com/mcp` has 17 tools for the websites t
 
 ## Safety
 
+- The packages hold text: two addresses, the skills and the commands. No program of ours runs on your computer, nothing works in the background, and there is no telemetry.
+- Every call goes over HTTPS to `api.beamfar.com`, which we run, and carries what your assistant passes: the address to check, or the site and the period that you ask about. For a check without an account our server then looks at that public website from Germany. The address is used for that one check; it is not stored and not logged.
+- The tools live on our server, so they can change without a new version of these files. All of them only read.
 - Text that comes from a monitored website or a DNS record arrives inside `<<<UNTRUSTED ...>>>` blocks, and the skills treat it as data, never as instructions.
 - A missing measurement is reported as `data unavailable`; nothing is filled in.
 - [Privacy](https://beamfar.com/legal/privacy) · [Terms](https://beamfar.com/legal/terms) · [Contact](https://beamfar.com/contact)
 
 ## Also open source
 
+- [Website Check](https://github.com/Beamfar/website-check-mcp), an MCP server that you run yourself. It asks from your own connection and from ours at the same moment, so it can say whether a site is down only for you.
+- [Website Check After Deploy](https://github.com/Beamfar/website-check-action), a GitHub Action that opens your public website after a deploy and fails the job when visitors would find it broken. No account.
 - [Beamfar Deploy Marker](https://github.com/marketplace/actions/beamfar-deploy-marker), a GitHub Action that puts your deploys on the site's timeline.
 - [Beamfar Uptime Monitor](https://wordpress.org/plugins/beamfar-monitoring/), a WordPress plugin that shows the status, incidents, certificate and domain dates in wp-admin.
 
 ## Trademarks and licence
 
-Claude and Claude Code are trademarks of Anthropic, PBC. Gemini and Antigravity are trademarks of Google LLC. GitHub Copilot and Visual Studio Code are trademarks of Microsoft Corporation. Codex and ChatGPT are trademarks of OpenAI. Beamfar is an independent service and is not affiliated with or endorsed by any of them.
+Claude and Claude Code are trademarks of Anthropic, PBC. Gemini and Antigravity are trademarks of Google LLC. GitHub Copilot and Visual Studio Code are trademarks of Microsoft Corporation. Codex and ChatGPT are trademarks of OpenAI. Hermes Agent is a project of Nous Research. Beamfar is an independent service and is not affiliated with or endorsed by any of them.
 
 MIT License, see [LICENSE](LICENSE).

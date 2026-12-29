@@ -10,7 +10,7 @@
       "name": "beamfar",
       "source": "./claude",
       "description": "Check if any website is down, without an account, and see what changed just before on the ones you watch: DNS, SSL certificates, redirects, deploys and SEO signals. Read only.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "homepage": "https://beamfar.com/mcp-server",
       "license": "MIT"
     }

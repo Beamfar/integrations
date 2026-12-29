@@ -1,6 +1,6 @@
 {
   "name": "beamfar",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Check if any website is down, without an account, and see what changed just before on the ones you watch: DNS, SSL certificates, redirects, deploys and SEO signals. Read only.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
