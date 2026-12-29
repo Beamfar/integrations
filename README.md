@@ -179,6 +179,7 @@ After the sign-in, `https://api.beamfar.com/mcp` has 17 tools for the websites t
 
 ## Also open source
 
+- [Website checks as skills](https://github.com/Beamfar/skills): five text files for any assistant that reads `SKILL.md`. No server to add and no account: is it down, SSL and domain expiry, a page that is not on Google, SPF/DKIM/DMARC, the site after a deploy.
 - [Website Check](https://github.com/Beamfar/website-check-mcp), an MCP server that you run yourself. It asks from your own connection and from ours at the same moment, so it can say whether a site is down only for you.
 - [Website Check After Deploy](https://github.com/Beamfar/website-check-action), a GitHub Action that opens your public website after a deploy and fails the job when visitors would find it broken. No account.
 - [Beamfar Deploy Marker](https://github.com/marketplace/actions/beamfar-deploy-marker), a GitHub Action that puts your deploys on the site's timeline.
