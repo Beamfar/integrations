@@ -3,6 +3,10 @@
     "beamfar": {
       "type": "http",
       "url": "https://api.beamfar.com/mcp"
+    },
+    "beamfar-check": {
+      "type": "http",
+      "url": "https://api.beamfar.com/mcp/check"
     }
   }
 }

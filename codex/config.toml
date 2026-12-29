@@ -3,6 +3,10 @@
 [mcp_servers.beamfar]
 url = "https://api.beamfar.com/mcp"
 
+# One look at any public website, without an account and without a sign-in
+[mcp_servers.beamfar-check]
+url = "https://api.beamfar.com/mcp/check"
+
 # Option 2: Read-only organisation API key from your shell environment
 # [mcp_servers.beamfar]
 # url = "https://api.beamfar.com/mcp"

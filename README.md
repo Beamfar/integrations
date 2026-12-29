@@ -5,20 +5,21 @@
 [![Beamfar in the MCP registry](https://img.shields.io/badge/MCP_registry-com.beamfar%2Fwebsite--monitoring-0ea5e9)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.beamfar/website-monitoring)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
 
-**Ask your assistant which of your websites are down, and what changed just before.**
+**Ask your assistant if a website is down, and what changed just before.**
 
-[Beamfar](https://beamfar.com) watches websites from outside, from two regions in the EU (Germany and Finland). This repository connects Claude, Claude Code, GitHub Copilot and VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT and Cursor to its hosted, read-only [MCP server](https://beamfar.com/mcp-server): `https://api.beamfar.com/mcp`.
+[Beamfar](https://beamfar.com) watches websites from outside, from more than one region in the EU. This repository connects Claude, Claude Code, GitHub Copilot and VS Code, Google Antigravity, Gemini CLI, OpenAI Codex, ChatGPT and Cursor to its hosted, read-only [MCP server](https://beamfar.com/mcp-server): `https://api.beamfar.com/mcp`.
 
-- **You sign in; there is no key to copy.** Your browser opens, you sign in to Beamfar and allow read-only access (OAuth 2.1 with PKCE). Take it back at any time under **Settings → Connected assistants**.
+- **It answers without an account.** The second server, `https://api.beamfar.com/mcp/check`, looks at any public website once and nobody signs in: *"Is example.com down, or is it only me?"*
+- **Sign in for your own websites; there is no key to copy.** Your browser opens, you sign in to Beamfar and allow read-only access (OAuth 2.1 with PKCE). Take it back at any time under **Settings → Connected assistants**.
 - **It can only read.** Its 17 tools read what Beamfar measured. None of them can change a site, a monitor, an alert, a status page or billing.
 - **It shows the evidence.** An outage opens when more than one region confirms it, or from one region after repeated failures when no other region can check. The answers name the regions and the times, and say what could not be checked.
-- **The Free plan is enough to start:** €0, no card, 1 site checked every 5 minutes from both regions, e-mail and push alerts, 1 public status page, 3,000 API and MCP requests a month.
-- **No account yet?** Look at any public website with the [free check](https://beamfar.com/scan).
+- **The Free plan is enough to start:** €0, no card, 1 site checked every 5 minutes from every region, e-mail and push alerts, 1 public status page, 3,000 API and MCP requests a month.
 
-## Ask this once you are connected
+## Ask this
 
 | When | What to type |
 | --- | --- |
+| When a site does not open | *"Is `example.com` down, or is it only me?"* (without an account) |
 | In the morning | *"Which of my sites are down, and which have a certificate or a domain about to expire?"* |
 | Right after a deploy | *"Run `verify_deploy` on `example.com`: what do the checks after the deploy say, what changed outside, and what was not verified?"* |
 | When something is down | *"Look at our latest open incident: what did each region see, what is the likely cause, and what changed just before?"* |
@@ -34,15 +35,16 @@ claude plugin marketplace add Beamfar/integrations
 claude plugin install beamfar@beamfar
 ```
 
-Then type `/mcp` in Claude Code, choose the Beamfar server and sign in. The plugin brings four skills and three commands: `/beamfar:check-sites`, `/beamfar:morning-brief` and `/beamfar:deploy-check`. Only the server, without the plugin:
+Checking any public website works at once. For your own websites type `/mcp` in Claude Code, choose the server `beamfar` and sign in. The plugin brings six skills and three commands: `/beamfar:check-sites`, `/beamfar:morning-brief` and `/beamfar:deploy-check`. Only the servers, without the plugin:
 
 ```bash
 claude mcp add --transport http beamfar https://api.beamfar.com/mcp
+claude mcp add --transport http beamfar-check https://api.beamfar.com/mcp/check
 ```
 
 ### Claude on the web, on the desktop and on the phone
 
-Add [Beamfar from Claude's directory](https://claude.ai/directory/beamfar) and sign in.
+Add [Beamfar from Claude's directory](https://claude.ai/directory/beamfar) and sign in. For checks without an account: Settings → Connectors → Add custom connector, with the address `https://api.beamfar.com/mcp/check`.
 
 ### GitHub Copilot and VS Code
 
@@ -54,6 +56,10 @@ Add this to `.vscode/mcp.json`:
     "beamfar": {
       "type": "http",
       "url": "https://api.beamfar.com/mcp"
+    },
+    "beamfar-check": {
+      "type": "http",
+      "url": "https://api.beamfar.com/mcp/check"
     }
   }
 }
@@ -65,31 +71,48 @@ Add this to `.vscode/mcp.json`:
 gemini extensions install https://github.com/Beamfar/integrations
 ```
 
-Brings the MCP server, the rules in `GEMINI.md`, the four skills and the three commands.
+Brings both servers, the rules in `GEMINI.md`, the six skills and the three commands.
 
 ### OpenAI Codex
 
 ```bash
+codex plugin marketplace add Beamfar/integrations
+codex plugin add beamfar@beamfar
+```
+
+Brings both servers and the six skills. Only the servers, without the plugin:
+
+```bash
+codex mcp add beamfar-check --url https://api.beamfar.com/mcp/check
 codex mcp add beamfar --url https://api.beamfar.com/mcp
 codex mcp login beamfar
 ```
 
-Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml`, and any folder under [`skills/`](skills/) into `~/.codex/skills/`.
+Or copy [`codex/config.toml`](codex/config.toml) into `~/.codex/config.toml`.
 
-### ChatGPT, Cursor and Google Antigravity
+### ChatGPT, Cursor, Google Antigravity and others
 
-- **ChatGPT:** Settings → Connectors → create a custom connector with the address `https://api.beamfar.com/mcp`, then sign in.
-- **Cursor:** from the [Cursor directory](https://cursor.directory/plugins/beamfar) or from [beamfar.com/mcp-server](https://beamfar.com/mcp-server).
+- **ChatGPT:** Settings → Connectors → create a custom connector with the address `https://api.beamfar.com/mcp`, then sign in. For checks without an account use `https://api.beamfar.com/mcp/check` and no authentication.
+- **Cursor:** press the button on [beamfar.com/mcp-server](https://beamfar.com/mcp-server).
 - **Google Antigravity:** this repository holds its plugin (`.antigravity-plugin/plugin.json` and `mcp_config.json`).
+- **Perplexity, Mistral, Grok, Lovable, Devin, Factory, Amp, Notion, Linear, Dust:** add either address as a custom MCP server. For your own websites your browser opens and you sign in.
 
 ### A server or a CI job, without a browser
 
-Use a read-only API key instead of the sign-in. The steps for each client are on [beamfar.com/mcp-server](https://beamfar.com/mcp-server). Rules to paste into `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` are on [beamfar.com/ai-coding-agents](https://beamfar.com/ai-coding-agents).
+For one look at a public website a program needs neither an account nor a key:
+
+```bash
+curl "https://api.beamfar.com/check/v1/is_website_down?url=example.com"
+```
+
+For your own websites use a read-only API key instead of the sign-in. The steps for each client are on [beamfar.com/mcp-server](https://beamfar.com/mcp-server). Rules to paste into `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` are on [beamfar.com/ai-coding-agents](https://beamfar.com/ai-coding-agents).
 
 ## Skills and commands
 
 | Name | What it does |
 | --- | --- |
+| `check-a-website` (skill) | Checks any public website once, without an account: down or not, certificate, domain, DNS, e-mail records, Google, headers. |
+| `check-after-deploy` (skill) | After a merge or a deploy: reads what went out from the repository, looks at the public address from outside, and names the change that fits what is wrong. Without an account. |
 | `incident-triage` (skill) | Reads what each region saw in an outage, the ranked likely cause and the changes before it, and writes a recap for the client. |
 | `pre-deploy-check` (skill) | Go or hold before a release, and proof after it: health by region, maintenance windows, recent changes, security findings. |
 | `agency-morning-brief` (skill) | One short brief over all client sites: open incidents, expiring certificates and domains, SEO blocks, DNS changes. |
@@ -98,7 +121,23 @@ Use a read-only API key instead of the sign-in. The steps for each client are on
 | `/beamfar:morning-brief` | The morning brief, sorted into what needs action today, what to watch, and the totals. |
 | `/beamfar:deploy-check` | Go, hold or proof, right before or after a release. |
 
-## The 17 tools
+## The tools
+
+Without an account, `https://api.beamfar.com/mcp/check` has nine tools. Each checks a public website once, at that moment, from one server:
+
+| Tool | What it looks at |
+| --- | --- |
+| `is_website_down` | Whether the site answers now, how fast, where its address leads, and its certificate and DNS. |
+| `check_website` | One page, for the usual problems: down, redirects, certificate, DNS, `noindex`, `robots.txt`, canonical, end of the domain. |
+| `check_ssl_certificate` | Whether browsers accept the certificate, its end date and the days left. |
+| `check_domain_expiry` | When the registration of the domain name ends, from the registry's public record. |
+| `check_dns_records` | A, AAAA, CNAME, NS and MX records, and whether public DNS services agree. |
+| `check_email_dns` | SPF, DKIM, DMARC and the other DNS records that protect e-mail. |
+| `check_search_visibility` | Whether search engines may show the page. |
+| `check_security_headers` | Which security headers the page sends, and which are missing or weak. |
+| `how_to_watch_a_site` | Looks at nothing: it says how a person can have a site watched. |
+
+After the sign-in, `https://api.beamfar.com/mcp` has 17 tools for the websites that you watch:
 
 | Tool | What it reads |
 | --- | --- |

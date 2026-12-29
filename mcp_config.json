@@ -2,6 +2,9 @@
   "mcpServers": {
     "beamfar": {
       "url": "https://api.beamfar.com/mcp"
+    },
+    "beamfar-check": {
+      "url": "https://api.beamfar.com/mcp/check"
     }
   }
 }

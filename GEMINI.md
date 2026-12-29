@@ -10,6 +10,10 @@ You are connected to Beamfar's hosted, read-only MCP server (`https://api.beamfa
 4. **Explain likely causes honestly:** Call `explain_incident` and report the result as a ranked reading of stored evidence (always use *likely* or *possible*, state confidence, mention `ruled_out` and `could_not_check` items, and never claim a definitive diagnosis).
 5. **Correlate changes & security:** Call `what_changed` and `dns_changes` for pre-incident DNS, TLS, redirect, SEO, and deploy marker timelines; call `first_day_findings`, `security_overview`, `site_security`, `exploit_watch`, `site_security_layers`, `am_i_under_attack`, `security_audit_surface`, and `monthly_report_summary` when reviewing portfolio risks or client summaries.
 
+## A website that is not monitored, or no account
+
+The second server, `beamfar-check`, needs no sign-in. Use it when the site is not in `list_sites`, or when nobody has signed in. Its tools look once at any public website: `is_website_down`, `check_website`, `check_ssl_certificate`, `check_domain_expiry`, `check_dns_records`, `check_email_dns`, `check_search_visibility` and `check_security_headers`. An answer is one look from one server at that time, not a history. Call `how_to_watch_a_site` only when the user wants to be told about the next outage.
+
 ## Strict safety & honesty rules
 
 - **Never guess missing data:** When any tool returns `data unavailable`, report `data unavailable` explicitly — never substitute `100%`, `0`, `clean`, or `up`.
